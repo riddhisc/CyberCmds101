@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberCmds Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="nav">
+    <div class="brand"><div class="brand-badge">C$</div>CyberCmds</div>
+    <div class="nav-right">
+      <span class="clock" id="clock"></span>
+      <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Security field reference · Dec 2026</div>
+      <h1>The right tool, <em>one search</em> away.</h1>
+      <p class="lede">A working cheat sheet for recon, web, cracking, forensics, malware, Active Directory and cloud. Outdated tools are flagged with what replaced them.</p>
+      <div class="stats">
+        <div class="stat"><b id="statCmds">0</b><span>commands</span></div>
+        <div class="stat"><b id="statCats">0</b><span>categories</span></div>
+        <div class="stat"><b id="statModern">0</b><span>current picks</span></div>
+        <div class="stat"><b id="statLegacy">0</b><span>retired tools flagged</span></div>
+      </div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-title">lab@kali: ~</span></div>
+<pre class="term-body"><span class="p">$</span> nmap -sS -sV 10.10.10.5
+<span class="d">Starting Nmap scan...</span>
+<span class="d">PORT     STATE  SERVICE  VERSION</span>
+<span class="o">22/tcp   open   ssh      OpenSSH 9.6</span>
+<span class="o">80/tcp   open   http     nginx 1.25</span>
+<span class="w">443/tcp  open   https    nginx 1.25</span>
+<span class="p">$</span> <span class="caret"></span></pre>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="prompt">&gt;</span>
+        <input id="search" type="text" placeholder="Search tools, flags, categories…" autocomplete="off" aria-label="Search commands">
+        <span class="kbd">/</span>
+      </div>
+      <button class="clear-btn" id="clearBtn">Clear</button>
+    </div>
+    <div class="chips" id="rail"></div>
+    <div id="railMobile"></div>
+    <div class="result-count" id="resultCount"></div>
+  </div>
+
+  <main>
+    <div id="categories"></div>
+    <div class="empty-state hidden" id="emptyState">
+      <span class="mono">no match_</span>
+      Nothing matches that search. Try a tool name or a flag.
+    </div>
+
+    <section class="resources">
+      <h2>Keep learning</h2>
+      <div class="sub">Hands-on practice, maintained by the security community.</div>
+      <div class="res-grid" id="resourceGrid"></div>
+    </section>
+
+    <div class="footer-note">Quick-lookup reference only. Confirm scope and written authorization before using offensive tooling.</div>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
